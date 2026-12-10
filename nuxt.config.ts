@@ -1,4 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const siteName = "Gray Knight";
+const siteUrl = "https://grayknightchess.com"; // TODO: confirm domain
+const siteDescription =
+  "Chess in coastal Georgia. Tournaments, lessons, and learning resources with National Master Donny Gray, for players of every generation.";
+const siteImage = `${siteUrl}/images/og-image.png`;
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
@@ -9,43 +15,26 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: "Golden Isles Chess Club",
+      title: siteName,
+      htmlAttrs: { lang: "en" },
       meta: [
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        {
-          name: "description",
-          content:
-            "Join the Golden Isles Chess Club in St. Simons, Jekyll, and Brunswick. Chess meetups, tournaments, lessons, and community events for all skill levels.",
-        },
+        { name: "description", content: siteDescription },
         // Open Graph
         { property: "og:type", content: "website" },
-        { property: "og:site_name", content: "Golden Isles Chess Club" },
-        { property: "og:title", content: "Golden Isles Chess Club" },
-        {
-          property: "og:description",
-          content:
-            "Join the Golden Isles Chess Club in St. Simons, Jekyll, and Brunswick. Chess meetups, tournaments, lessons, and community events for all skill levels.",
-        },
-        {
-          property: "og:image",
-          content: "https://goldenisleschessclub.com/images/og-image.png",
-        },
-        { property: "og:url", content: "https://goldenisleschessclub.com" },
+        { property: "og:site_name", content: siteName },
+        { property: "og:title", content: siteName },
+        { property: "og:description", content: siteDescription },
+        { property: "og:image", content: siteImage },
+        { property: "og:url", content: siteUrl },
         // Twitter Card
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: "Golden Isles Chess Club" },
-        {
-          name: "twitter:description",
-          content:
-            "Join the Golden Isles Chess Club in St. Simons, Jekyll, and Brunswick. Chess meetups, tournaments, lessons, and community events for all skill levels.",
-        },
-        {
-          name: "twitter:image",
-          content: "https://goldenisleschessclub.com/images/og-image.png",
-        },
+        { name: "twitter:title", content: siteName },
+        { name: "twitter:description", content: siteDescription },
+        { name: "twitter:image", content: siteImage },
       ],
-      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.png" }],
+      link: [{ rel: "icon", type: "image/png", href: "/favicon.png" }],
     },
   },
 
@@ -56,14 +45,15 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       {
-        name: "Outfit",
+        name: "Source Serif 4",
         provider: "google",
-        weights: [400, 500, 700],
+        weights: [400, 500, 600],
+        styles: ["normal", "italic"],
       },
       {
-        name: "DIN Condensed",
-        provider: "local",
-        weights: [400, 500, 700],
+        name: "Inter",
+        provider: "google",
+        weights: [400, 500, 600, 700],
       },
     ],
   },
@@ -73,7 +63,7 @@ export default defineNuxtConfig({
     bridge: true,
     devtools: true,
     apiOptions: {
-      region: "eu",
+      region: process.env.STORYBLOK_REGION || "eu",
     },
   },
 
@@ -83,11 +73,10 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      siteName: "Golden Isles Chess Club",
-      siteUrl: "https://goldenisleschessclub.com",
-      siteDescription:
-        "Join the Golden Isles Chess Club in St. Simons, Jekyll, and Brunswick. Chess meetups, tournaments, lessons, and community events for all skill levels.",
-      siteImage: "https://goldenisleschessclub.com/images/og-image.png",
+      siteName,
+      siteUrl,
+      siteDescription,
+      siteImage,
       storyblokVersion: process.env.STORYBLOK_VERSION || "draft",
     },
   },

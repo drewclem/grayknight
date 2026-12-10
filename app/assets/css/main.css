@@ -2,31 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* DIN Condensed - add font files to public/fonts/ */
-@font-face {
-  font-family: "DIN Condensed";
-  src: url("/fonts/DINCondensed-Bold.ttf") format("ttf");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "DIN Condensed";
-  src: url("/fonts/DINCondensed-Bold.ttf") format("ttf");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "DIN Condensed";
-  src: url("/fonts/DINCondensed-Bold.ttf") format("ttf");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
@@ -34,12 +9,7 @@ html {
 }
 
 body {
-  @apply text-primary overflow-x-hidden;
-  font-family: "Outfit", sans-serif;
-}
-
-*:hover {
-  @apply transition-all duration-150 ease-in-out;
+  @apply bg-cream text-navy font-sans overflow-x-hidden;
 }
 
 h1,
@@ -48,7 +18,29 @@ h3,
 h4,
 h5,
 h6 {
-  @apply font-display;
+  @apply font-serif font-normal;
+}
+
+@layer components {
+  /* Shared page gutter used by every section block */
+  .site-container {
+    @apply container mx-auto px-6 lg:px-16;
+  }
+
+  /* Faint checkerboard used as decoration behind content */
+  .checker-bg {
+    --checker: 40px;
+    background-image: conic-gradient(
+      rgb(36 56 90 / 0.05) 25%,
+      transparent 0 50%,
+      rgb(36 56 90 / 0.05) 0 75%,
+      transparent 0
+    );
+    background-size: calc(var(--checker) * 2) calc(var(--checker) * 2);
+    -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+    mask-image: radial-gradient(closest-side, #000 40%, transparent);
+    pointer-events: none;
+  }
 }
 
 /* Animations */
@@ -74,58 +66,12 @@ h6 {
   }
 }
 
-@keyframes photo-drop-1 {
-  from {
-    opacity: 0;
-    transform: translateY(-30px) rotate(0deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(25%) rotate(-6deg);
-  }
-}
-
-@keyframes photo-drop-2 {
-  from {
-    opacity: 0;
-    transform: translateY(-30px) rotate(0deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(75%) rotate(3deg);
-  }
-}
-
 .animate-fade-down {
   animation: fade-down 0.6s ease-out forwards;
 }
 
 .animate-fade-up {
   animation: fade-up 0.6s ease-out 0.2s forwards;
-  opacity: 0;
-}
-
-.animate-photo-1 {
-  animation: photo-drop-1 0.7s ease-out 0.4s forwards;
-  opacity: 0;
-}
-
-.animate-photo-2 {
-  animation: photo-drop-2 0.7s ease-out 0.6s forwards;
-  opacity: 0;
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 0.1;
-  }
-}
-
-.animate-fade-in {
-  animation: fade-in 1s ease-out 0.3s forwards;
   opacity: 0;
 }
 
@@ -143,34 +89,34 @@ h6 {
   transform: translateY(0);
 }
 
-.scroll-reveal-delay-1 {
-  transition-delay: 0.1s;
-}
-
-.scroll-reveal-delay-2 {
-  transition-delay: 0.2s;
-}
-
-.scroll-reveal-delay-3 {
-  transition-delay: 0.3s;
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-down,
+  .animate-fade-up,
+  .scroll-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Nav link accent */
+.nav-link {
+  position: relative;
+}
+
 .nav-link::after {
   content: "";
   position: absolute;
-  bottom: -4px;
+  bottom: -6px;
   left: 0;
   width: 0;
   height: 2px;
-  background-color: theme("colors.accent");
+  background-color: theme("colors.gold");
   transition: width 0.3s ease;
 }
 
-.nav-link:hover::after {
-  width: 100%;
-}
-
+.nav-link:hover::after,
 .nav-link.router-link-active::after {
   width: 100%;
 }
