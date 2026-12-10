@@ -1,21 +1,55 @@
 <script setup lang="ts">
+import type { StoryblokLink } from "~/utils/storyblokLink";
+
 const config = useRuntimeConfig();
 const { fetchStory } = useStoryblokContent();
 
-const global = ref<any>(null);
+interface NavItem {
+  _uid: string;
+  label: string;
+  link?: StoryblokLink;
+}
 
 const { story } = await fetchStory("global");
-global.value = story?.content || null;
+const global = computed<Record<string, any>>(() => story?.content || {});
 
-const navItems = computed(() => global.value?.headerNav || []);
-const siteName = computed(
-  () => config.public.siteName || "Golden Isles Chess Club",
+const nextTournament = await useNextTournament();
+
+const fallbackNav = [
+  { label: "Tournaments", to: "/tournaments" },
+  { label: "Learn", to: "/learn" },
+  { label: "About", to: "/about" },
+  { label: "FAQ", to: "/faq" },
+  { label: "Contact", to: "/contact" },
+];
+
+function toNav(items?: NavItem[]) {
+  if (!items?.length) return fallbackNav;
+  return items.map((item) => ({
+    label: item.label,
+    to: resolveLink(item.link) || "/",
+  }));
+}
+
+const headerNav = computed(() => toNav(global.value.headerNav));
+const footerNav = computed(() => toNav(global.value.footerNav));
+
+const headerCta = computed(() => ({
+  label: global.value.headerCtaLabel || "Register to play",
+  to:
+    resolveLink(global.value.headerCtaLink) ||
+    resolveLink(nextTournament.value?.content.registerLink) ||
+    "/tournaments",
+}));
+
+const siteName = computed(() => config.public.siteName);
+const footerTagline = computed(
+  () => global.value.footerTagline || `${siteName.value} · Coastal Georgia`,
 );
+const footerMotto = computed(() => global.value.footerMotto || "Play. Learn. Grow.");
 
 const mobileMenuOpen = ref(false);
-
 const route = useRoute();
-const showImages = computed(() => !route.meta.hideLayoutImages);
 
 watch(
   () => route.path,
@@ -26,53 +60,60 @@ watch(
 </script>
 
 <template>
-  <div class="relative flex flex-col min-h-screen bg-white">
-    <header class="border-b border-gray-200 animate-fade-down">
-      <nav
-        class="container mx-auto flex items-center justify-between px-6 lg:px-16 pt-4"
+  <div class="relative flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2"
+    >
+      Skip to content
+    </a>
+
+    <!-- Announcement bar: next tournament -->
+    <div
+      v-if="nextTournament"
+      class="bg-navy px-6 py-2.5 text-center text-xs font-semibold uppercase tracking-[0.1em] text-white"
+    >
+      Next tournament · {{ formatLongDate(nextTournament.content.date) }}
+      <NuxtLink
+        :to="tournamentPath(nextTournament)"
+        class="ml-3 normal-case tracking-normal text-gold underline underline-offset-4 hover:text-white"
       >
-        <NuxtLink to="/" class="sr-only">
-          {{ siteName }}
-        </NuxtLink>
-        <NuxtLink to="/">
+        Event details
+      </NuxtLink>
+    </div>
+
+    <header class="animate-fade-down">
+      <nav
+        class="site-container flex items-center justify-between border-b border-navy/15 py-5"
+        aria-label="Main"
+      >
+        <NuxtLink to="/" :aria-label="`${siteName} home`">
           <UiHeaderLogo />
         </NuxtLink>
 
         <!-- Desktop nav -->
-        <div class="hidden lg:flex items-center gap-8">
+        <div class="hidden items-center gap-8 lg:flex">
           <NuxtLink
-            v-for="item in navItems"
-            :key="item._uid"
-            :to="item.link?.cached_url ? `/${item.link.cached_url}` : '/'"
-            class="nav-link uppercase tracking-wider relative"
+            v-for="item in headerNav"
+            :key="item.label"
+            :to="item.to"
+            class="nav-link text-sm font-semibold"
           >
             {{ item.label }}
           </NuxtLink>
-          <!-- Fallback nav if no Storyblok items -->
-          <template v-if="!navItems.length">
-            <NuxtLink
-              to="/"
-              class="text-sm font-medium text-gray-600 hover:text-gray-900"
-            >
-              Home
-            </NuxtLink>
-            <NuxtLink
-              to="/ui-demo"
-              class="text-sm font-medium text-gray-600 hover:text-gray-900"
-            >
-              UI Demo
-            </NuxtLink>
-          </template>
+          <UiButton variant="secondary" :to="headerCta.to">
+            {{ headerCta.label }}
+          </UiButton>
         </div>
 
         <!-- Mobile menu button -->
         <button
-          class="lg:hidden p-2"
-          aria-label="Toggle menu"
-          @click="mobileMenuOpen = !mobileMenuOpen"
+          class="p-2 lg:hidden"
+          aria-label="Open menu"
+          :aria-expanded="mobileMenuOpen"
+          @click="mobileMenuOpen = true"
         >
           <svg
-            v-if="!mobileMenuOpen"
             xmlns="http://www.w3.org/2000/svg"
             width="24"
             height="24"
@@ -81,26 +122,10 @@ watch(
             stroke="currentColor"
             stroke-width="2"
             stroke-linecap="round"
-            stroke-linejoin="round"
           >
             <line x1="3" y1="12" x2="21" y2="12" />
             <line x1="3" y1="6" x2="21" y2="6" />
             <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-          <svg
-            v-else
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </nav>
@@ -109,20 +134,11 @@ watch(
     <!-- Mobile slideout menu -->
     <Transition name="slideout">
       <div v-if="mobileMenuOpen" class="fixed inset-0 z-50 lg:hidden">
-        <!-- Backdrop -->
-        <div
-          class="absolute inset-0 bg-black/50"
-          @click="mobileMenuOpen = false"
-        />
+        <div class="absolute inset-0 bg-navy/60" @click="mobileMenuOpen = false" />
 
-        <!-- Panel -->
-        <div class="absolute top-0 right-0 h-full w-72 bg-white shadow-xl">
+        <div class="absolute right-0 top-0 h-full w-72 bg-cream shadow-xl">
           <div class="flex justify-end p-4">
-            <button
-              class="p-2"
-              aria-label="Close menu"
-              @click="mobileMenuOpen = false"
-            >
+            <button class="p-2" aria-label="Close menu" @click="mobileMenuOpen = false">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -132,7 +148,6 @@ watch(
                 stroke="currentColor"
                 stroke-width="2"
                 stroke-linecap="round"
-                stroke-linejoin="round"
               >
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
@@ -140,80 +155,57 @@ watch(
             </button>
           </div>
 
-          <nav class="px-6">
-            <UiStack space="medium">
-              <NuxtLink
-                v-for="item in navItems"
-                :key="item._uid"
-                :to="item.link?.cached_url ? `/${item.link.cached_url}` : '/'"
-                class="block text-lg uppercase tracking-wider py-2 border-b border-gray-100"
-              >
-                {{ item.label }}
-              </NuxtLink>
-              <!-- Fallback nav if no Storyblok items -->
-              <template v-if="!navItems.length">
+          <nav class="px-6" aria-label="Mobile">
+            <UiStack space="large">
+              <UiStack space="none">
                 <NuxtLink
-                  to="/"
-                  class="block text-lg uppercase tracking-wider py-2 border-b border-gray-100"
+                  v-for="item in headerNav"
+                  :key="item.label"
+                  :to="item.to"
+                  class="block border-b border-navy/10 py-3 text-lg font-semibold"
                 >
-                  Home
+                  {{ item.label }}
                 </NuxtLink>
-                <NuxtLink
-                  to="/ui-demo"
-                  class="block text-lg uppercase tracking-wider py-2 border-b border-gray-100"
-                >
-                  UI Demo
-                </NuxtLink>
-              </template>
+              </UiStack>
+              <UiButton variant="secondary" :to="headerCta.to">
+                {{ headerCta.label }}
+              </UiButton>
             </UiStack>
           </nav>
         </div>
       </div>
     </Transition>
 
-    <main
-      class="relative flex-1 container mx-auto px-6 lg:px-16 border-l pb-12 lg:pb-24"
-    >
-      <div class="lg:flex gap-12 items-start">
-        <div
-          class="animate-fade-up"
-          :class="showImages ? 'lg:w-1/2' : 'relative z-10 w-full'"
-        >
-          <slot />
-        </div>
-        <div
-          v-if="showImages"
-          class="relative z-10 hidden lg:flex items-center justify-center w-1/2 mt-12"
-        >
-          <div class="relative">
-            <div
-              class="absolute w-3/5 shadow-lg -rotate-6 translate-y-1/4 animate-photo-1"
-            >
-              <img
-                src="/images/hero_1.jpg"
-                alt="Two girls play a game of chess at a small café table while another pair plays behind them. One girl lifts a black chess piece to make a move while the other studies the board. Behind them, another chess game is in progress at a nearby table, with drinks and the café counter visible in the background."
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <div
-              class="w-3/5 shadow-lg rotate-3 ml-auto translate-y-3/4 animate-photo-2"
-            >
-              <img
-                src="/images/hero-2.jpg"
-                alt="Two men sit across from each other playing chess at a small table inside a brightly lit bookstore or library. One man in a tan jacket studies the board while the other, wearing a tan baseball cap and light jacket, rests his hand on his chin. A takeaway coffee cup sits beside the board. In the background, another pair of players are also focused on a chess game among rows of bookshelves."
-                class="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+    <main id="main" class="flex-1 animate-fade-up">
+      <slot />
     </main>
 
-    <!-- <UiLogoOutline
-      class="hidden lg:block fixed bottom-0 right-0 h-[85vh] lg:opacity-10 translate-x-3/4 lg:translate-x-1/4 pointer-events-none animate-fade-in"
-    /> -->
-    <UiLogoSolid
-      class="text-primary/40 block fixed bottom-0 right-0 h-[85vh] translate-x-1/2 lg:translate-x-1/4 pointer-events-none animate-fade-in"
-    />
+    <footer class="mt-16 border-t border-navy/15 lg:mt-24">
+      <div class="site-container">
+        <div
+          class="flex flex-col gap-8 py-12 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <NuxtLink to="/" :aria-label="`${siteName} home`">
+            <UiHeaderLogo />
+          </NuxtLink>
+          <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-3">
+            <NuxtLink
+              v-for="item in footerNav"
+              :key="item.label"
+              :to="item.to"
+              class="text-sm hover:text-slate hover:underline"
+            >
+              {{ item.label }}
+            </NuxtLink>
+          </nav>
+        </div>
+        <div
+          class="flex flex-col gap-2 border-t border-navy/15 py-6 text-sm text-muted sm:flex-row sm:justify-between"
+        >
+          <span>{{ footerTagline }}</span>
+          <span>{{ footerMotto }}</span>
+        </div>
+      </div>
+    </footer>
   </div>
 </template>

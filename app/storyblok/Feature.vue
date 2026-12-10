@@ -1,33 +1,31 @@
 <script setup lang="ts">
+import type { StoryblokLink } from "~/utils/storyblokLink";
+
 defineProps<{
   blok: {
-    title: string
-    description: string
-    icon?: string
-  }
-}>()
-
-const { elementRef, isVisible } = useScrollAnimation();
+    icon?: string;
+    title: string;
+    text?: string;
+    linkLabel?: string;
+    link?: StoryblokLink;
+  };
+}>();
 </script>
 
 <template>
   <div
-    ref="elementRef"
     v-editable="blok"
-    class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md scroll-reveal"
-    :class="{ 'is-visible': isVisible }"
+    class="flex flex-col py-8 md:px-8 md:first:pl-0 md:last:pr-0"
   >
-    <div
-      v-if="blok.icon"
-      class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100 text-2xl"
-    >
-      {{ blok.icon }}
+    <UiStack space="medium" class="flex-1">
+      <UiChessIcon v-if="blok.icon" :piece="blok.icon" class="h-9 w-9" />
+      <UiTypography as="h3" variant="h3">{{ blok.title }}</UiTypography>
+      <UiTypography v-if="blok.text" class="text-muted">{{ blok.text }}</UiTypography>
+    </UiStack>
+    <div v-if="blok.linkLabel" class="pt-8">
+      <UiButton variant="link" :to="resolveLink(blok.link)">
+        {{ blok.linkLabel }}
+      </UiButton>
     </div>
-    <h3 class="text-lg font-semibold text-gray-900">
-      {{ blok.title }}
-    </h3>
-    <p class="mt-2 text-gray-600">
-      {{ blok.description }}
-    </p>
   </div>
 </template>

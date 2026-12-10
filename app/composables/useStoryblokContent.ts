@@ -1,3 +1,9 @@
+// Reference fields that should come back as full stories instead of UUIDs
+export const RESOLVE_RELATIONS = [
+  "featured_tournament.tournament",
+  "tournament_sections.tournament",
+].join(",");
+
 export function useStoryblokContent() {
   const config = useRuntimeConfig();
 
@@ -9,7 +15,7 @@ export function useStoryblokContent() {
     () => (config.public.storyblokVersion as "draft" | "published") || "draft"
   );
 
-  async function fetchStory(slug: string) {
+  async function fetchStory(slug: string, params: Record<string, any> = {}) {
     if (!isConfigured.value) {
       return { story: null, error: "Storyblok not configured" };
     }
@@ -18,6 +24,8 @@ export function useStoryblokContent() {
       const storyblokApi = useStoryblokApi();
       const { data } = await storyblokApi.get(`cdn/stories/${slug}`, {
         version: version.value,
+        resolve_relations: RESOLVE_RELATIONS,
+        ...params,
       });
       return { story: data?.story || null, error: null };
     } catch (e: any) {

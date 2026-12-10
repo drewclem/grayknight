@@ -1,8 +1,4 @@
 <script setup lang="ts">
-definePageMeta({
-  hideLayoutImages: true,
-});
-
 const route = useRoute();
 const { isConfigured, fetchStory } = useStoryblokContent();
 
@@ -13,24 +9,26 @@ if (!isConfigured.value) {
   });
 }
 
-const { story, error } = await fetchStory(`events/${route.params.slug}`);
+const { story, error } = await fetchStory(`tournaments/${route.params.slug}`);
 
 if (!story) {
   throw createError({
     statusCode: 404,
-    statusMessage: error || "Event not found",
+    statusMessage: error || "Tournament not found",
   });
 }
 </script>
 
 <template>
   <div>
-    <NuxtLink
-      to="/events"
-      class="inline-block pt-8 text-sm uppercase tracking-widest hover:text-accent"
-    >
-      &larr; All events
-    </NuxtLink>
+    <div class="site-container pt-8">
+      <NuxtLink
+        to="/tournaments"
+        class="text-xs font-semibold uppercase tracking-[0.15em] text-slate hover:text-navy"
+      >
+        &larr; All tournaments
+      </NuxtLink>
+    </div>
     <StoryblokComponent v-if="story?.content" :blok="story.content" />
   </div>
 </template>

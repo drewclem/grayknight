@@ -40,13 +40,9 @@ const { errors, validate, touch, reset } = useFormValidation(form, {
 });
 
 const contactReasons = [
-  { value: "general", label: "General Inquiry" },
-  { value: "events", label: "Events & Tournaments" },
-  { value: "lessons", label: "Private Lessons" },
-  { value: "youth", label: "Youth Programs" },
-  { value: "meetups", label: "Meetups" },
-  { value: "sponsorship", label: "Sponsorship" },
-  { value: "volunteering", label: "Volunteering" },
+  { value: "lessons", label: "Lessons & Coaching" },
+  { value: "tournaments", label: "Tournaments" },
+  { value: "schools", label: "School Programs" },
   { value: "other", label: "Other" },
 ];
 
@@ -79,15 +75,17 @@ async function handleSubmit(formspreeId: string) {
   <section
     ref="elementRef"
     v-editable="blok"
-    class="pb-12 scroll-reveal"
+    class="site-container scroll-reveal pt-12"
     :class="{ 'is-visible': isVisible }"
   >
-    <UiStack space="medium">
+    <UiStack space="large" class="max-w-2xl">
       <UiStack space="small" v-if="blok.showTitle">
-        <h2 v-if="blok.title" class="text-3xl font-bold">{{ blok.title }}</h2>
-        <p v-if="blok.description" class="text-gray-600">
+        <UiTypography v-if="blok.title" as="h2" variant="h2">
+          {{ blok.title }}
+        </UiTypography>
+        <UiTypography v-if="blok.description" class="text-muted">
           {{ blok.description }}
-        </p>
+        </UiTypography>
       </UiStack>
 
       <UiStack
@@ -135,15 +133,15 @@ async function handleSubmit(formspreeId: string) {
           </UiButton>
         </div>
 
-        <p v-if="status === 'error'" class="text-red-600">
+        <UiTypography v-if="status === 'error'" class="text-red-700" role="alert">
           Something went wrong. Please try again.
-        </p>
+        </UiTypography>
       </UiStack>
 
-      <div v-else class="mt-8 rounded-md bg-green-50 p-6 text-center">
-        <p class="text-green-800">
+      <div v-else class="border border-navy/15 border-l-4 border-l-gold bg-mist p-6">
+        <UiTypography>
           {{ blok.successMessage || "Thank you! Your message has been sent." }}
-        </p>
+        </UiTypography>
       </div>
     </UiStack>
   </section>

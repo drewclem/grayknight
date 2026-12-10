@@ -19,7 +19,7 @@ useSeoMeta({
   description: () => props.blok.seoDescription || config.public.siteDescription,
   ogDescription: () =>
     props.blok.seoDescription || config.public.siteDescription,
-  ogImage: () => config.public.siteImage,
+  ogImage: () => props.blok.ogImage?.filename || config.public.siteImage,
   twitterTitle: () => props.blok.seoTitle || config.public.siteName,
   twitterDescription: () =>
     props.blok.seoDescription || config.public.siteDescription,
@@ -29,12 +29,11 @@ useSeoMeta({
 
 <template>
   <div v-editable="blok">
-    <UiStack>
-      <StoryblokComponent
-        v-for="nestedBlok in blok.body"
-        :key="nestedBlok._uid"
-        :blok="nestedBlok"
-      />
-    </UiStack>
+    <!-- Each section block owns its container and vertical spacing -->
+    <StoryblokComponent
+      v-for="nestedBlok in blok.body"
+      :key="nestedBlok._uid"
+      :blok="nestedBlok"
+    />
   </div>
 </template>

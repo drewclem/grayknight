@@ -5,9 +5,9 @@ const props = defineProps<{
   };
 }>();
 
-const renderedContent = computed(() => {
-  return props.blok.content ? renderRichText(props.blok.content) : "";
-});
+const renderedContent = computed(() =>
+  props.blok.content ? renderRichText(props.blok.content) : "",
+);
 
 const { elementRef, isVisible } = useScrollAnimation();
 </script>
@@ -16,9 +16,9 @@ const { elementRef, isVisible } = useScrollAnimation();
   <section
     ref="elementRef"
     v-editable="blok"
-    class="pb-12 scroll-reveal"
+    class="site-container scroll-reveal pt-12"
     :class="{ 'is-visible': isVisible }"
   >
-    <div class="prose prose-lg" v-html="renderedContent" />
+    <div class="prose prose-lg max-w-3xl" v-html="renderedContent" />
   </section>
 </template>

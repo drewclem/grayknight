@@ -1,10 +1,9 @@
 <script setup lang="ts">
 defineProps<{
   blok: {
-    title?: string
-    features: any[]
-  }
-}>()
+    features: any[];
+  };
+}>();
 
 const { elementRef, isVisible } = useScrollAnimation();
 </script>
@@ -13,23 +12,17 @@ const { elementRef, isVisible } = useScrollAnimation();
   <section
     ref="elementRef"
     v-editable="blok"
-    class="px-4 py-16 sm:py-24 scroll-reveal"
+    class="site-container scroll-reveal pt-12"
     :class="{ 'is-visible': isVisible }"
   >
-    <div class="mx-auto max-w-6xl">
-      <h2
-        v-if="blok.title"
-        class="mb-12 text-center text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
-      >
-        {{ blok.title }}
-      </h2>
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <StoryblokComponent
-          v-for="feature in blok.features"
-          :key="feature._uid"
-          :blok="feature"
-        />
-      </div>
+    <div
+      class="grid border-y border-navy/15 divide-y divide-navy/15 md:grid-cols-3 md:divide-x md:divide-y-0"
+    >
+      <StoryblokComponent
+        v-for="feature in blok.features"
+        :key="feature._uid"
+        :blok="feature"
+      />
     </div>
   </section>
 </template>
