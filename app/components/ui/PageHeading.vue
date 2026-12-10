@@ -1,13 +1,19 @@
+<script setup lang="ts">
+withDefaults(
+  defineProps<{
+    as?: "h1" | "h2";
+    variant?: "billboard" | "h1";
+  }>(),
+  { as: "h1", variant: "billboard" },
+);
+</script>
+
 <template>
-  <div class="relative">
-    <div
-      class="absolute inset-0 bg-accent w-1 h-8 lg:h-16 left-0 -translate-x-6 lg:-translate-x-16 -translate-y-1 top-0"
-    ></div>
-    <UiTypography as="h1" variant="billboard">
-      <slot />
-      <span class="text-accent" v-if="$slots.accentHeadingText">
-        <slot name="accentHeadingText" />
-      </span>
-    </UiTypography>
-  </div>
+  <UiTypography :as="as" :variant="variant">
+    <slot />
+    <template v-if="$slots.accent">
+      <br />
+      <em class="text-slate"><slot name="accent" /></em>
+    </template>
+  </UiTypography>
 </template>
