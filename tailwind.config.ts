@@ -25,8 +25,8 @@ export default {
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-        serif: ["Source Serif 4", "Georgia", "serif"],
-        display: ["Source Serif 4", "Georgia", "serif"],
+        serif: ['"Source Serif 4"', "Georgia", "serif"],
+        display: ['"Source Serif 4"', "Georgia", "serif"],
       },
       keyframes: {
         "accordion-down": {
@@ -52,7 +52,7 @@ export default {
             "--tw-prose-bullets": gold,
             "--tw-prose-counters": gold,
             "--tw-prose-quote-borders": gold,
-            "h1, h2, h3, h4": { fontFamily: "Source Serif 4, Georgia, serif", fontWeight: "400" },
+            "h1, h2, h3, h4": { fontFamily: '"Source Serif 4", Georgia, serif', fontWeight: "400" },
           },
         },
       },
