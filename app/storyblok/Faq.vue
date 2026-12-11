@@ -33,7 +33,7 @@ const { elementRef, isVisible } = useScrollAnimation();
     <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div class="relative">
         <div
-          class="checker-bg absolute -bottom-8 left-0 hidden h-40 w-48 lg:block"
+          class="checker-bg absolute top-40 left-0 hidden h-40 w-48 lg:block"
           aria-hidden="true"
         />
         <UiStack space="medium" class="relative">
@@ -41,7 +41,9 @@ const { elementRef, isVisible } = useScrollAnimation();
           <UiTypography v-if="blok.heading" as="h2" variant="h1">
             {{ blok.heading }}
           </UiTypography>
-          <UiTypography v-if="blok.text" class="text-muted">{{ blok.text }}</UiTypography>
+          <UiTypography v-if="blok.text" class="text-muted">{{
+            blok.text
+          }}</UiTypography>
           <div v-if="blok.linkLabel">
             <UiButton variant="link" :to="resolveLink(blok.link)">
               {{ blok.linkLabel }}
@@ -49,7 +51,6 @@ const { elementRef, isVisible } = useScrollAnimation();
           </div>
         </UiStack>
       </div>
-
       <UiAccordion :items="items" type="multiple">
         <template #content="{ item }">
           <div class="prose max-w-none" v-html="item.html" />

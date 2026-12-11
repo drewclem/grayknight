@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Dev-only preview of every block with sample content (no Storyblok needed).
-import { sampleAbout, sampleHome, sampleTournament } from "~/fixtures/sampleContent";
+import { sampleAbout, sampleHome, sampleResources, sampleTournament } from "~/fixtures/sampleContent";
 
 if (!import.meta.dev) {
   throw createError({ statusCode: 404, statusMessage: "Page not found" });
@@ -14,6 +14,7 @@ useState("next-tournament").value = sampleTournament;
   <div>
     <StoryblokComponent :blok="sampleHome" />
     <StoryblokComponent :blok="sampleAbout" />
+    <StoryblokComponent :blok="sampleResources" />
     <StoryblokComponent :blok="sampleTournament.content" />
   </div>
 </template>

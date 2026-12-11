@@ -10,17 +10,18 @@ interface NavItem {
   link?: StoryblokLink;
 }
 
-const { story } = await fetchStory("global");
-const global = computed<Record<string, any>>(() => story?.content || {});
+const { story: fetchedGlobal } = await fetchStory("global");
+const globalStory = ref(fetchedGlobal);
+useLiveStory(globalStory);
+const global = computed<Record<string, any>>(() => globalStory.value?.content || {});
 
 const nextTournament = await useNextTournament();
 
 const fallbackNav = [
   { label: "Tournaments", to: "/tournaments" },
-  { label: "Learn", to: "/learn" },
+  { label: "Resources", to: "/Resources" },
   { label: "About", to: "/about" },
-  { label: "FAQ", to: "/faq" },
-  { label: "Contact", to: "/contact" },
+  { label: "Contact", to: "mailto:donny@grayknight.net" },
 ];
 
 function toNav(items?: NavItem[]) {
@@ -44,12 +45,25 @@ const headerCta = computed(() => ({
 
 const siteName = computed(() => config.public.siteName);
 const footerTagline = computed(
-  () => global.value.footerTagline || `${siteName.value} · Coastal Georgia`,
+  () => global.value.footerTagline || `${siteName.value} · South Georgia Chess`,
 );
-const footerMotto = computed(() => global.value.footerMotto || "Play. Learn. Grow.");
+const footerMotto = computed(
+  () => global.value.footerMotto || "Play. Learn. Grow.",
+);
 
 const mobileMenuOpen = ref(false);
 const route = useRoute();
+
+// Site-wide CTA banner from the global story (Blocks field, max 1).
+// Page.vue records the path of any page that opts out or has its own banner.
+const globalCta = computed(() => global.value.ctaBanner?.[0]);
+const hideGlobalCtaOn = useState<string | null>(
+  "hide-global-cta-on",
+  () => null,
+);
+const showGlobalCta = computed(
+  () => !!globalCta.value && hideGlobalCtaOn.value !== route.path,
+);
 
 watch(
   () => route.path,
@@ -134,11 +148,18 @@ watch(
     <!-- Mobile slideout menu -->
     <Transition name="slideout">
       <div v-if="mobileMenuOpen" class="fixed inset-0 z-50 lg:hidden">
-        <div class="absolute inset-0 bg-navy/60" @click="mobileMenuOpen = false" />
+        <div
+          class="absolute inset-0 bg-navy/60"
+          @click="mobileMenuOpen = false"
+        />
 
         <div class="absolute right-0 top-0 h-full w-72 bg-cream shadow-xl">
           <div class="flex justify-end p-4">
-            <button class="p-2" aria-label="Close menu" @click="mobileMenuOpen = false">
+            <button
+              class="p-2"
+              aria-label="Close menu"
+              @click="mobileMenuOpen = false"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -178,6 +199,7 @@ watch(
 
     <main id="main" class="flex-1 animate-fade-up">
       <slot />
+      <StoryblokComponent v-if="showGlobalCta" :blok="globalCta" />
     </main>
 
     <footer class="mt-16 border-t border-navy/15 lg:mt-24">

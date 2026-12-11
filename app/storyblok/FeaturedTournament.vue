@@ -4,7 +4,7 @@ import type { TournamentStory } from "~/composables/useTournaments";
 const props = defineProps<{
   blok: {
     /** Resolved story reference; empty means "use the next upcoming tournament" */
-    tournament?: TournamentStory | string;
+    tournament?: TournamentStory | string | (TournamentStory | string)[];
     eyebrow?: string;
     buttonLabel?: string;
   };
@@ -12,13 +12,11 @@ const props = defineProps<{
 
 const next = await useNextTournament();
 
-const tournament = computed<TournamentStory | null>(() => {
-  const picked = props.blok.tournament;
-  if (picked && typeof picked === "object") return picked;
-  return next.value || null;
-});
+const tournament = computed<TournamentStory | null>(
+  () => pickTournament(props.blok.tournament) || next.value || null,
+);
 
-const parts = computed(() => dateParts(tournament.value?.content.date));
+const parts = computed(() => dateParts(tournament.value?.content?.date));
 const details = computed(() => {
   const c = tournament.value?.content;
   if (!c) return "";
@@ -27,7 +25,7 @@ const details = computed(() => {
 });
 const registerHref = computed(
   () =>
-    resolveLink(tournament.value?.content.registerLink) ||
+    resolveLink(tournament.value?.content?.registerLink) ||
     tournamentPath(tournament.value),
 );
 
@@ -49,15 +47,19 @@ const { elementRef, isVisible } = useScrollAnimation();
         v-if="parts"
         class="flex items-center gap-4 sm:border-r sm:border-navy/20 sm:pr-10"
       >
-        <span class="font-serif text-5xl leading-none lg:text-6xl">{{ parts.day }}</span>
-        <span class="text-xs font-semibold uppercase leading-relaxed tracking-[0.15em]">
+        <span class="font-serif text-5xl leading-none lg:text-6xl">{{
+          parts.day
+        }}</span>
+        <span
+          class="text-xs font-semibold uppercase leading-relaxed tracking-[0.15em]"
+        >
           {{ parts.month }}<br />{{ parts.year }}
         </span>
       </div>
 
       <UiStack space="xsmall" class="flex-1">
         <UiTypography as="span" variant="label-small" class="text-slate">
-          {{ blok.eyebrow || "Upcoming tournament" }}
+          Upcoming tournament
         </UiTypography>
         <NuxtLink :to="tournamentPath(tournament)" class="hover:underline">
           <UiTypography as="h2" variant="h4">
@@ -70,7 +72,7 @@ const { elementRef, isVisible } = useScrollAnimation();
       </UiStack>
 
       <div>
-        <UiButton :to="registerHref">{{ blok.buttonLabel || "Register now" }}</UiButton>
+        <UiButton :to="registerHref">Register now</UiButton>
       </div>
     </div>
   </section>

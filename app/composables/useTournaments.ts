@@ -79,6 +79,20 @@ export async function useNextTournament() {
   return next;
 }
 
+/**
+ * Normalise a tournament reference field. Depending on how the field was set up
+ * in Storyblok it arrives as a resolved story, a bare UUID (unresolved), or an
+ * array of either (multi-option / References fields). Returns the first
+ * resolved story with content, or null so callers fall back to the next one.
+ */
+export function pickTournament(value: unknown): TournamentStory | null {
+  const first = Array.isArray(value) ? value[0] : value;
+  if (first && typeof first === "object" && "content" in first && (first as any).content) {
+    return first as TournamentStory;
+  }
+  return null;
+}
+
 export function tournamentPath(story?: Pick<TournamentStory, "full_slug"> | null) {
   return story?.full_slug ? `/${story.full_slug.replace(/\/$/, "")}` : "/tournaments";
 }

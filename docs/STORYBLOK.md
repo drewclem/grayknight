@@ -12,8 +12,20 @@ STORYBLOK_VERSION=draft        # use "published" for the production build
 STORYBLOK_REGION=eu            # eu | us | ca | ap | cn: the region you picked for the space
 ```
 
-Visual editor: Settings → Visual Editor → default environment `https://localhost:3000/`
-(run `npx nuxi dev --https` or a local proxy, because Storyblok requires https).
+Visual editor: Settings → Visual Editor → default environment `https://localhost:3000/`.
+Storyblok requires https, so create a trusted local certificate once, in the project root:
+
+```
+brew install mkcert && mkcert -install && mkcert localhost
+```
+
+That writes `localhost.pem` and `localhost-key.pem` (gitignored). When they exist, `npm run dev`
+serves `https://localhost:3000/`; without them it falls back to plain http.
+
+Edits show in the preview as you type (pages, tournaments, and `global`). To preview `global`, set
+its **Real path** (Entry configuration) to `/`, so the home page shows its header and footer changes live.
+Blocks that pull in *other* stories (the next-tournament fallback, the announcement bar) show the saved
+version until you save.
 
 ## Content structure
 
@@ -23,6 +35,7 @@ home              (page)
 learn             (page)
 about             (page)
 faq               (page)
+resources         (page)
 contact           (page)
 tournaments/      (folder, content type: tournament)
   january-scholastic-open
@@ -34,6 +47,7 @@ tournaments/      (folder, content type: tournament)
 | Field | Type |
 |---|---|
 | body | Blocks: any nestable block below |
+| hideGlobalCta | Boolean |
 | seoTitle | Text |
 | seoDescription | Textarea |
 | ogImage | Asset (image) |
@@ -47,6 +61,7 @@ tournaments/      (folder, content type: tournament)
 | footerNav | Blocks (`nav_item`) | |
 | footerTagline | Text | Default "Gray Knight · Coastal Georgia" |
 | footerMotto | Text | Default "Play. Learn. Grow." |
+| ctaBanner | Blocks (`cta_banner`, max 1) | Shown at the bottom of every page when set |
 
 ### `tournament` (stories go in `tournaments/`)
 | Field | Type | Notes |
@@ -74,7 +89,7 @@ The announcement bar shows the earliest tournament with a date in the future, an
 | `section_intro` | eyebrow, heading, text (Textarea) |
 | `feature_grid` | features (Blocks: `feature`) |
 | `feature` | icon (Single-option: knight, rook, pawn, bishop, queen, king), title, text (Textarea), linkLabel, link (Link) |
-| `tournament_sections` | useNextTournament (Boolean), tournament (Single-option → Stories, `tournament`), eyebrow, heading, text (Textarea), address (Textarea), ctaLabel, ctaLink (Link), sections (Blocks: `section_row`). Fields left blank are filled from the linked or next tournament |
+| `tournament_sections` | tournament (Single-option → Stories, `tournament`; leave blank for the next upcoming one), eyebrow, heading, text (Textarea), address (Textarea), ctaLabel, ctaLink (Link), sections (Blocks: `section_row`). Fields left blank are filled from the tournament |
 | `faq` | eyebrow, heading, text (Textarea), linkLabel, link (Link), items (Blocks: `faq_item`) |
 | `faq_item` | question (Text), answer (Richtext) |
 | `cta_banner` | heading, text (Textarea), buttonLabel, buttonLink (Link), variant (Single-option: mist, navy). Use this for booking links such as Calendly |
@@ -83,14 +98,25 @@ The announcement bar shows the earliest tournament with a date in the future, an
 | `richtext` | content (Richtext) |
 | `contact_form` | showTitle (Boolean), title, description (Textarea), formSpreeId (Text), successMessage (Text) |
 | `grid` | columns (Blocks) |
+| `resource_grid` | eyebrow, heading, text (Textarea), items (Blocks: `resource_card`) |
+| `resource_card` | image (Asset), title, text (Textarea), linkLabel (default "Visit site"), link (Link) |
+| `book_shelf` | eyebrow, heading, text (Textarea), books (Blocks: `book`) |
+| `book` | cover (Asset), title, subtitle (e.g. "Volume 1"), linkLabel (default "View on Amazon"), link (Link: the Amazon listing) |
 
 For the **Single-option → Stories** reference fields, the site already sends `resolve_relations`
 for `featured_tournament.tournament` and `tournament_sections.tournament`.
 
+## Global CTA banner
+
+Set `ctaBanner` on the `global` story and it appears at the bottom of every page, tournament pages
+included. A page skips it when its `hideGlobalCta` box is ticked, or when the page has its own
+`cta_banner` block (so pages like **about** can use a different banner without showing two).
+
 ## Suggested page recipes
 
-- **home**: hero → featured_tournament → section_intro → feature_grid → tournament_sections (useNextTournament ✓) → faq → cta_banner
+- **home**: hero → featured_tournament → section_intro → feature_grid → tournament_sections → faq → cta_banner
 - **about**: page_title → about_bio → cta_banner (navy, booking link)
 - **learn**: page_title → section_intro → feature_grid → richtext → cta_banner
 - **faq**: page_title → faq
+- **resources**: page_title → resource_grid (Donny's three sites) → book_shelf (four books, Amazon links)
 - **contact**: page_title → contact_form

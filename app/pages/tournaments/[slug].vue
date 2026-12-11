@@ -9,14 +9,17 @@ if (!isConfigured.value) {
   });
 }
 
-const { story, error } = await fetchStory(`tournaments/${route.params.slug}`);
+const { story: fetched, error } = await fetchStory(`tournaments/${route.params.slug}`);
 
-if (!story) {
+if (!fetched) {
   throw createError({
     statusCode: 404,
     statusMessage: error || "Tournament not found",
   });
 }
+
+const story = ref(fetched);
+useLiveStory(story);
 </script>
 
 <template>

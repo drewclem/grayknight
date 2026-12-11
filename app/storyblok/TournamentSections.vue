@@ -5,7 +5,8 @@ import type { SectionRow, TournamentStory } from "~/composables/useTournaments";
 const props = defineProps<{
   blok: {
     /** Optional reference: fills any field left blank below */
-    tournament?: TournamentStory | string;
+    tournament?: TournamentStory | string | (TournamentStory | string)[];
+    /** @deprecated blank tournament now always means the next one */
     useNextTournament?: boolean;
     eyebrow?: string;
     heading?: string;
@@ -17,13 +18,19 @@ const props = defineProps<{
   };
 }>();
 
-const next = props.blok.useNextTournament ? await useNextTournament() : ref(null);
+// Blank tournament field = the next upcoming tournament (same as featured_tournament).
+const next = await useNextTournament();
 
-const source = computed(() => {
-  const picked = props.blok.tournament;
-  if (picked && typeof picked === "object") return picked.content;
-  return next.value?.content || null;
-});
+if (import.meta.dev && props.blok.tournament && !pickTournament(props.blok.tournament)) {
+  console.warn(
+    "[tournament_sections] tournament field came back unresolved; falling back to the next tournament. Check the field is named `tournament`.",
+    props.blok.tournament,
+  );
+}
+
+const source = computed(
+  () => pickTournament(props.blok.tournament)?.content || next.value?.content || null,
+);
 
 const eyebrow = computed(
   () => props.blok.eyebrow || formatWeekdayDate(source.value?.date),

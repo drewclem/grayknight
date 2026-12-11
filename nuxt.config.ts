@@ -1,4 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { existsSync } from "node:fs";
+
+// mkcert certs in the project root switch the dev server to https (the Storyblok
+// visual editor needs it). Without them, `npm run dev` stays on plain http.
+const hasLocalCert = existsSync("localhost-key.pem") && existsSync("localhost.pem");
+
 const siteName = "Gray Knight";
 const siteUrl = "https://grayknightchess.com"; // TODO: confirm domain
 const siteDescription =
@@ -8,6 +14,9 @@ const siteImage = `${siteUrl}/images/og-image.png`;
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
+  devServer: hasLocalCert
+    ? { https: { key: "localhost-key.pem", cert: "localhost.pem" } }
+    : {},
   ssr: false,
   nitro: {
     preset: "static",

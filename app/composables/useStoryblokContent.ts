@@ -1,3 +1,5 @@
+import type { Ref } from "vue";
+
 // Reference fields that should come back as full stories instead of UUIDs
 export const RESOLVE_RELATIONS = [
   "featured_tournament.tournament",
@@ -85,4 +87,26 @@ export function useStoryblokContent() {
     fetchStoryWithFallbacks,
     fetchStories,
   };
+}
+
+/**
+ * Live-update a fetched story while it's open in the Storyblok visual editor.
+ * On "input" the bridge sends the edited (unsaved) story; on save/publish it
+ * reloads the page itself. No-op on the server and in published builds.
+ */
+export function useLiveStory<T extends { id?: number } | null>(story: Ref<T>) {
+  const config = useRuntimeConfig();
+  if (!import.meta.client || config.public.storyblokVersion === "published") return;
+
+  onMounted(() => {
+    const id = story.value?.id;
+    if (!id) return;
+    useStoryblokBridge(
+      id,
+      (updated) => {
+        story.value = updated as unknown as T;
+      },
+      { resolveRelations: RESOLVE_RELATIONS.split(",") },
+    );
+  });
 }

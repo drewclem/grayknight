@@ -152,3 +152,61 @@ export const sampleAbout = {
     },
   ],
 };
+
+export const sampleResources = {
+  _uid: "resources-page",
+  component: "page",
+  body: [
+    {
+      _uid: "res-title",
+      component: "page_title",
+      eyebrow: "Resources",
+      title: "Keep improving between games.",
+      subheading: "Lessons, practice, and books from National Master Donny Gray.",
+    },
+    {
+      _uid: "res-sites",
+      component: "resource_grid",
+      eyebrow: "Donny's sites",
+      heading: "Train, practice, and play.",
+      items: [
+        {
+          _uid: "r1",
+          component: "resource_card",
+          title: "Private Chess Lessons",
+          text: "One-on-one chess coaching for all ages and all skill levels.",
+          linkLabel: "Visit ChessExercise.com",
+          link: url("https://www.chessexercise.com"),
+        },
+        {
+          _uid: "r2",
+          component: "resource_card",
+          title: "Endgame Practice",
+          text: "Sharpen your skills with interactive endgame exercises and lessons.",
+          linkLabel: "Visit ChessThinker.com",
+          link: url("https://www.chessthinker.com"),
+        },
+        {
+          _uid: "r3",
+          component: "resource_card",
+          title: "OctoBounce Game",
+          text: "A fast-paced game for all ages.",
+          linkLabel: "Learn about OctoBounce",
+          link: url("https://example.com/octobounce"), // TODO: real URL
+        },
+      ],
+    },
+    {
+      _uid: "res-books",
+      component: "book_shelf",
+      eyebrow: "Books",
+      heading: "Books by Donny Gray.",
+      books: [
+        { _uid: "b1", component: "book", title: "The Ultimate Manual of Chess", subtitle: "Volume 1", link: url("https://www.amazon.com/") },
+        { _uid: "b2", component: "book", title: "The Ultimate Manual of Chess", subtitle: "Volume 2", link: url("https://www.amazon.com/") },
+        { _uid: "b3", component: "book", title: "Papa Don's Amazing Bedtime Stories", subtitle: "Volume 1", link: url("https://www.amazon.com/") },
+        { _uid: "b4", component: "book", title: "Papa Don's Amazing Bedtime Stories", subtitle: "Volume 2", link: url("https://www.amazon.com/") },
+      ],
+    },
+  ],
+};

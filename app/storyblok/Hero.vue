@@ -17,7 +17,7 @@ defineProps<{
 </script>
 
 <template>
-  <section v-editable="blok" class="site-container">
+  <section v-editable="blok" class="site-container my-12">
     <div class="grid items-stretch lg:grid-cols-2">
       <div class="relative py-16 lg:py-20 lg:pr-12">
         <div
@@ -65,7 +65,7 @@ defineProps<{
           v-if="blok.image?.filename"
           :src="`${blok.image.filename}/m/1200x0`"
           :alt="blok.image.alt || ''"
-          class="absolute inset-0 h-full w-full object-cover"
+          class="absolute inset-0 h-full w-full object-cover rounded-3xl"
         />
         <div
           v-else

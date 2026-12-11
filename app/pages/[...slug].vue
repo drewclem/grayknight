@@ -17,14 +17,17 @@ if (!isConfigured.value) {
   });
 }
 
-const { story, error } = await fetchStory(slug.value);
+const { story: fetched, error } = await fetchStory(slug.value);
 
-if (!story) {
+if (!fetched) {
   throw createError({
     statusCode: 404,
     statusMessage: error || "Page not found",
   });
 }
+
+const story = ref(fetched);
+useLiveStory(story);
 </script>
 
 <template>
