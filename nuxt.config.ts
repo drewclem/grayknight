@@ -3,12 +3,13 @@ import { existsSync } from "node:fs";
 
 // mkcert certs in the project root switch the dev server to https (the Storyblok
 // visual editor needs it). Without them, `npm run dev` stays on plain http.
-const hasLocalCert = existsSync("localhost-key.pem") && existsSync("localhost.pem");
+const hasLocalCert =
+  existsSync("localhost-key.pem") && existsSync("localhost.pem");
 
 const siteName = "Gray Knight";
-const siteUrl = "https://grayknightchess.com"; // TODO: confirm domain
+const siteUrl = "https://grayknight.net"; // TODO: confirm domain
 const siteDescription =
-  "Chess in coastal Georgia. Tournaments, lessons, and learning resources with National Master Donny Gray, for players of every generation.";
+  "Chess in south Georgia. Tournaments, lessons, and learning resources with National Master Donny Gray, for players of every generation.";
 const siteImage = `${siteUrl}/images/og-image.png`;
 
 export default defineNuxtConfig({
