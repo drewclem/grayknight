@@ -2,7 +2,10 @@
 // and as a reference when entering content in Storyblok.
 import type { TournamentStory } from "~/composables/useTournaments";
 
-const story = (slug: string) => ({ linktype: "story" as const, cached_url: slug });
+const story = (slug: string) => ({
+  linktype: "story" as const,
+  cached_url: slug,
+});
 const url = (href: string) => ({ linktype: "url" as const, url: href });
 
 const p = (text: string) => ({
@@ -39,7 +42,7 @@ export const sampleTournament: TournamentStory = {
 export const sampleHome = {
   _uid: "page",
   component: "page",
-  seoTitle: "Gray Knight",
+  seoTitle: "GrayKnight",
   body: [
     {
       _uid: "hero",
@@ -51,10 +54,14 @@ export const sampleHome = {
         "Discover the game, challenge yourself, and find your people. Competitive chess and opportunities to learn for every generation.",
       primaryCtaLabel: "Register for a tournament",
       primaryCtaLink: story("tournaments"),
-      secondaryCtaLabel: "Explore Gray Knight",
+      secondaryCtaLabel: "Explore GrayKnight",
       secondaryCtaLink: story("about"),
     },
-    { _uid: "ft", component: "featured_tournament", tournament: sampleTournament },
+    {
+      _uid: "ft",
+      component: "featured_tournament",
+      tournament: sampleTournament,
+    },
     {
       _uid: "intro",
       component: "section_intro",
@@ -110,10 +117,34 @@ export const sampleHome = {
       linkLabel: "More questions and answers",
       link: story("faq"),
       items: [
-        { _uid: "q1", question: "What time should I arrive?", answer: p("Check-in runs from 8:30 to 9:30 a.m. Round one starts shortly after.") },
-        { _uid: "q2", question: "Can I play in a higher section?", answer: p("Yes. Players may play up into an older section, but not down.") },
-        { _uid: "q3", question: "How are school teams scored?", answer: p("A team's score is the total of its top four players in a section.") },
-        { _uid: "q4", question: "How do I register?", answer: p("Use the register button on the tournament page. Registration closes the night before.") },
+        {
+          _uid: "q1",
+          question: "What time should I arrive?",
+          answer: p(
+            "Check-in runs from 8:30 to 9:30 a.m. Round one starts shortly after.",
+          ),
+        },
+        {
+          _uid: "q2",
+          question: "Can I play in a higher section?",
+          answer: p(
+            "Yes. Players may play up into an older section, but not down.",
+          ),
+        },
+        {
+          _uid: "q3",
+          question: "How are school teams scored?",
+          answer: p(
+            "A team's score is the total of its top four players in a section.",
+          ),
+        },
+        {
+          _uid: "q4",
+          question: "How do I register?",
+          answer: p(
+            "Use the register button on the tournament page. Registration closes the night before.",
+          ),
+        },
       ],
     },
     {
@@ -138,8 +169,11 @@ export const sampleAbout = {
       name: "Donny Gray",
       title: "National Master",
       rating: "USCF 2200+",
-      bio: p("Placeholder bio: Donny's background, coaching approach, and what students can expect from lessons."),
-      credentials: "National Master title\nScholastic coach\nTournament director",
+      bio: p(
+        "Placeholder bio: Donny's background, coaching approach, and what students can expect from lessons.",
+      ),
+      credentials:
+        "National Master title\nScholastic coach\nTournament director",
     },
     {
       _uid: "book",
@@ -162,7 +196,8 @@ export const sampleResources = {
       component: "page_title",
       eyebrow: "Resources",
       title: "Keep improving between games.",
-      subheading: "Lessons, practice, and books from National Master Donny Gray.",
+      subheading:
+        "Lessons, practice, and books from National Master Donny Gray.",
     },
     {
       _uid: "res-sites",
@@ -202,10 +237,34 @@ export const sampleResources = {
       eyebrow: "Books",
       heading: "Books by Donny Gray.",
       books: [
-        { _uid: "b1", component: "book", title: "The Ultimate Manual of Chess", subtitle: "Volume 1", link: url("https://www.amazon.com/") },
-        { _uid: "b2", component: "book", title: "The Ultimate Manual of Chess", subtitle: "Volume 2", link: url("https://www.amazon.com/") },
-        { _uid: "b3", component: "book", title: "Papa Don's Amazing Bedtime Stories", subtitle: "Volume 1", link: url("https://www.amazon.com/") },
-        { _uid: "b4", component: "book", title: "Papa Don's Amazing Bedtime Stories", subtitle: "Volume 2", link: url("https://www.amazon.com/") },
+        {
+          _uid: "b1",
+          component: "book",
+          title: "The Ultimate Manual of Chess",
+          subtitle: "Volume 1",
+          link: url("https://www.amazon.com/"),
+        },
+        {
+          _uid: "b2",
+          component: "book",
+          title: "The Ultimate Manual of Chess",
+          subtitle: "Volume 2",
+          link: url("https://www.amazon.com/"),
+        },
+        {
+          _uid: "b3",
+          component: "book",
+          title: "Papa Don's Amazing Bedtime Stories",
+          subtitle: "Volume 1",
+          link: url("https://www.amazon.com/"),
+        },
+        {
+          _uid: "b4",
+          component: "book",
+          title: "Papa Don's Amazing Bedtime Stories",
+          subtitle: "Volume 2",
+          link: url("https://www.amazon.com/"),
+        },
       ],
     },
   ],

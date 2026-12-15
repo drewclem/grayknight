@@ -1,6 +1,6 @@
-# Gray Knight
+# GrayKnight
 
-Static marketing site for Gray Knight, chess with National Master Donny Gray in coastal Georgia.
+Static marketing site for GrayKnight, chess with National Master Donny Gray in coastal Georgia.
 It is built with Nuxt 4 (SPA, static output), Storyblok, Reka UI and Tailwind, and was forked from `gicc-site`.
 
 ## Setup

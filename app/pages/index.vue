@@ -9,7 +9,7 @@ const { story, error } = await fetchStoryWithFallbacks(["home", ""]);
   <section v-else class="site-container py-24 lg:py-32">
     <UiStack space="medium" class="max-w-xl">
       <UiEyebrow>Setup</UiEyebrow>
-      <UiTypography as="h1" variant="h1">Welcome to Gray Knight</UiTypography>
+      <UiTypography as="h1" variant="h1">Welcome to GrayKnight</UiTypography>
       <UiTypography class="text-muted">
         <template v-if="!isConfigured">
           Add your Storyblok access token to

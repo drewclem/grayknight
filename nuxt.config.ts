@@ -6,7 +6,7 @@ import { existsSync } from "node:fs";
 const hasLocalCert =
   existsSync("localhost-key.pem") && existsSync("localhost.pem");
 
-const siteName = "Gray Knight";
+const siteName = "GrayKnight";
 const siteUrl = "https://grayknight.net"; // TODO: confirm domain
 const siteDescription =
   "Chess in south Georgia. Tournaments, lessons, and learning resources with National Master Donny Gray, for players of every generation.";
